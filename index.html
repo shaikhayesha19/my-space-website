@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★彡 COSMIC CHAOS ZONE 彡★</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Bungee+Shade&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --hot-pink: #ff1493;
+            --electric-blue: #00d4ff;
+            --lime-green: #ccff00;
+            --cyber-purple: #b026ff;
+            --toxic-yellow: #ffff00;
+            --deep-void: #000033;
+        }
+
+        body {
+            font-family: 'Courier Prime', monospace;
+            background: var(--deep-void);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated starfield - more chaotic */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Header - chaotic and playful */
+        header {
+            background: repeating-linear-gradient(
+                45deg,
+                var(--hot-pink),
+                var(--hot-pink) 10px,
+                var(--cyber-purple) 10px,
+                var(--cyber-purple) 20px
+            );
+            padding: 8px;
+            border-bottom: 8px dotted var(--lime-green);
+            position: relative;
+        }
+
+        .header-inner {
+            background: var(--deep-void);
+            padding: 25px 15px;
+            border: 4px dashed var(--electric-blue);
+        }
+
+        h1 {
+            font-family: 'Bungee Shade', cursive;
+            font-size: clamp(1.8rem, 8vw, 4.5rem);
+            text-align: center;
+            color: var(--lime-green);
+            text-shadow: 
+                3px 3px 0 var(--hot-pink),
+                6px 6px 0 var(--electric-blue),
+                9px 9px 0 var(--cyber-purple);
+            letter-spacing: 2px;
+            transform: rotate(-1deg);
+            animation: glitchTitle 3s infinite;
+        }
+
+        @keyframes glitchTitle {
+            0%, 90% { transform: rotate(-1deg); }
+            92% { transform: rotate(-1deg) translate(-2px, 0); }
+            94% { transform: rotate(-1deg) translate(2px, 0); }
+            96% { transform: rotate(-1deg); }
+        }
+
+        .subtitle {
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            text-align: center;
+            color: var(--toxic-yellow);
+            margin-top: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Navigation - retro table layout */
+        nav {
+            margin: 20px auto;
+            max-width: 95%;
+        }
+
+        .nav-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8px;
+        }
+
+        .nav-table td {
+            background: linear-gradient(180deg, var(--cyber-purple) 0%, var(--hot-pink) 100%);
+            border: 3px solid var(--lime-green);
+            padding: 0;
+        }
+
+        .nav-table a {
+            display: block;
+            padding: 12px 20px;
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(0.8rem, 2vw, 1.1rem);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+            background: transparent;
+        }
+
+        .nav-table a:hover {
+            background: var(--toxic-yellow);
+            color: var(--deep-void);
+            transform: scale(1.05);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Sections with varied borders */
+        section {
+            background: rgba(0, 0, 51, 0.85);
+            margin: 25px 0;
+            padding: 0;
+            position: relative;
+            animation: fadeSlideIn 0.6s ease-out backwards;
+        }
+
+        section:nth-child(1) { 
+            border: 6px ridge var(--hot-pink);
+            animation-delay: 0.1s;
+        }
+        section:nth-child(2) { 
+            border: 6px groove var(--electric-blue);
+            animation-delay: 0.2s;
+        }
+        section:nth-child(3) { 
+            border: 6px outset var(--lime-green);
+            animation-delay: 0.3s;
+        }
+        section:nth-child(4) { 
+            border: 6px inset var(--cyber-purple);
+            animation-delay: 0.4s;
+        }
+        section:nth-child(5) { 
+            border: 6px double var(--toxic-yellow);
+            animation-delay: 0.5s;
+        }
+        section:nth-child(6) { 
+            border: 6px solid var(--hot-pink);
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-header {
+            background: repeating-linear-gradient(
+                90deg,
+                var(--hot-pink),
+                var(--hot-pink) 15px,
+                var(--electric-blue) 15px,
+                var(--electric-blue) 30px
+            );
+            padding: 15px;
+            border-bottom: 5px solid var(--lime-green);
+        }
+
+        .section-content {
+            padding: 25px;
+        }
+
+        h2 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.8rem);
+            color: var(--toxic-yellow);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--electric-blue);
+            margin: 20px 0 10px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+
+        /* Image Carousel - placeholder style */
+        .carousel-wrapper {
+            background: #000;
+            border: 5px solid var(--hot-pink);
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a2e;
+            border: 3px dashed var(--lime-green);
+            position: relative;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: repeating-linear-gradient(
+                45deg,
+                #1a1a2e,
+                #1a1a2e 20px,
+                #2a2a4e 20px,
+                #2a2a4e 40px
+            );
+        }
+
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+
+        .image-placeholder.has-image img {
+            display: block;
+        }
+
+        .image-placeholder.has-image .placeholder-text {
+            display: none;
+        }
+
+        .placeholder-text {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            color: var(--electric-blue);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 20, 147, 0.9);
+            padding: 15px;
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            text-align: center;
+            font-weight: 700;
+            color: white;
+            border-top: 3px solid var(--lime-green);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--cyber-purple);
+            border: 4px solid var(--toxic-yellow);
+            color: white;
+            font-size: 28px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Permanent Marker', cursive;
+            z-index: 10;
+            font-weight: bold;
+        }
+
+        .carousel-nav:hover {
+            background: var(--hot-pink);
+            transform: translateY(-50%) scale(1.15);
+        }
+
+        .carousel-prev { left: 10px; }
+        .carousel-next { right: 10px; }
+
+        .carousel-indicators {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .indicator {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background: #333;
+            border: 3px solid var(--electric-blue);
+            margin: 0 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: rotate(45deg);
+        }
+
+        .indicator.active {
+            background: var(--lime-green);
+            border-color: var(--hot-pink);
+            transform: rotate(45deg) scale(1.4);
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            background: var(--cyber-purple);
+            color: white;
+            padding: 20px;
+            border: 4px solid var(--lime-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+            box-shadow: 5px 5px 0 var(--hot-pink);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4e 100%);
+            border: 3px solid var(--electric-blue);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            position: relative;
+        }
+
+        .quiz-option:hover {
+            background: linear-gradient(135deg, var(--hot-pink) 0%, var(--cyber-purple) 100%);
+            transform: translateX(8px);
+            border-color: var(--lime-green);
+        }
+
+        .quiz-option::before {
+            content: '►';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.2s;
+            color: var(--lime-green);
+        }
+
+        .quiz-option:hover::before {
+            left: 5px;
+            opacity: 1;
+        }
+
+        .quiz-option.selected {
+            background: var(--cyber-purple);
+            border-color: var(--toxic-yellow);
+            border-width: 4px;
+        }
+
+        .quiz-option.correct {
+            background: var(--lime-green);
+            color: var(--deep-void);
+            border-color: var(--lime-green);
+            animation: correctPulse 0.5s ease;
+            font-weight: bold;
+        }
+
+        .quiz-option.incorrect {
+            background: #ff0000;
+            border-color: #ff0000;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .quiz-btn {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            padding: 15px 35px;
+            background: var(--toxic-yellow);
+            border: 5px solid var(--deep-void);
+            color: var(--deep-void);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            display: block;
+            margin: 20px auto;
+            box-shadow: 5px 5px 0 var(--hot-pink);
+        }
+
+        .quiz-btn:hover:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 var(--hot-pink);
+        }
+
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 30px;
+            background: var(--cyber-purple);
+            border: 5px solid var(--lime-green);
+            margin-top: 20px;
+            animation: fadeSlideIn 0.5s ease;
+        }
+
+        .score {
+            font-family: 'Bungee Shade', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--toxic-yellow);
+            text-shadow: 3px 3px 0 var(--hot-pink);
+            margin: 20px 0;
+        }
+
+        /* API Data Display */
+        .api-box {
+            background: #1a1a2e;
+            border: 4px solid var(--electric-blue);
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .api-loading {
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.4rem;
+            color: var(--lime-green);
+            padding: 30px;
+            font-weight: 700;
+        }
+
+        .blinker {
+            animation: blink 1s step-start infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Weather Card */
+        .weather-card {
+            background: linear-gradient(135deg, var(--cyber-purple) 0%, var(--hot-pink) 100%);
+            border: 5px solid var(--lime-green);
+            padding: 25px;
+            text-align: center;
+            max-width: 550px;
+            margin: 0 auto;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .weather-location {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: white;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .weather-temp {
+            font-family: 'Bungee Shade', cursive;
+            font-size: clamp(3rem, 10vw, 5rem);
+            color: var(--toxic-yellow);
+            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            margin: 20px 0;
+        }
+
+        .weather-description {
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: capitalize;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .weather-detail {
+            background: rgba(0, 0, 0, 0.4);
+            border: 3px solid var(--electric-blue);
+            padding: 12px;
+        }
+
+        .weather-detail-label {
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            color: var(--lime-green);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .weather-detail-value {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: white;
+        }
+
+        /* Astronaut Display */
+        .astronaut-count-big {
+            font-family: 'Bungee Shade', cursive;
+            font-size: clamp(4rem, 12vw, 7rem);
+            color: var(--lime-green);
+            text-shadow: 5px 5px 0 var(--hot-pink);
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .astronaut-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .astronaut-card {
+            background: linear-gradient(90deg, var(--cyber-purple) 0%, var(--hot-pink) 100%);
+            border: 4px solid var(--lime-green);
+            padding: 15px;
+            transition: all 0.2s;
+        }
+
+        .astronaut-card:hover {
+            transform: translateX(10px);
+            border-color: var(--toxic-yellow);
+        }
+
+        .astronaut-name {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .astronaut-craft {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--lime-green);
+        }
+
+        /* Decorative dividers */
+        .divider {
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--hot-pink) 0px,
+                var(--hot-pink) 20px,
+                var(--electric-blue) 20px,
+                var(--electric-blue) 40px,
+                var(--lime-green) 40px,
+                var(--lime-green) 60px
+            );
+            margin: 30px 0;
+            border: 2px solid var(--deep-void);
+        }
+
+        /* Footer */
+        footer {
+            background: repeating-linear-gradient(
+                0deg,
+                var(--cyber-purple),
+                var(--cyber-purple) 15px,
+                var(--hot-pink) 15px,
+                var(--hot-pink) 30px
+            );
+            padding: 8px;
+            margin-top: 40px;
+            border-top: 8px dotted var(--lime-green);
+        }
+
+        .footer-inner {
+            background: var(--deep-void);
+            padding: 25px;
+            border: 4px dashed var(--electric-blue);
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+        }
+
+        /* Responsive Design - Media Queries */
+        @media (max-width: 768px) {
+            .nav-table {
+                border-spacing: 5px;
+            }
+
+            .nav-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .carousel-slide {
+                height: 350px;
+            }
+
+            .section-content {
+                padding: 20px;
+            }
+
+            .carousel-nav {
+                padding: 8px 15px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .section-content {
+                padding: 15px;
+            }
+
+            .carousel-slide {
+                height: 250px;
+            }
+
+            .carousel-nav {
+                padding: 6px 12px;
+                font-size: 18px;
+            }
+
+            .quiz-option {
+                padding: 12px 15px;
+            }
+
+            .weather-details,
+            .astronaut-list {
+                gap: 10px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1400px;
+            }
+
+            .carousel-slide {
+                height: 550px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Starfield -->
+    <div class="stars" id="starfield"></div>
+    
+    <header>
+        <div class="header-inner">
+            <h1>COSMIC ZONE</h1>
+            <p class="subtitle">⋆｡°✩ Welcome to the Universe ✩°｡⋆</p>
+        </div>
+    </header>
+
+    <nav>
+        <table class="nav-table">
+            <tr>
+                <td><a href="#welcome">★ HOME ★</a></td>
+                <td><a href="#carousel">★ GALLERY ★</a></td>
+                <td><a href="#quiz">★ QUIZ ★</a></td>
+            </tr>
+            <tr>
+                <td><a href="#weather">★ WEATHER ★</a></td>
+                <td><a href="#astronauts">★ SPACE PPL ★</a></td>
+                <td><a href="#about">★ ABOUT ★</a></td>
+            </tr>
+        </table>
+    </nav>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <section id="welcome">
+            <div class="section-header">
+                <h2>▸▸▸ WELCOME SPACE TRAVELER ◂◂◂</h2>
+            </div>
+            <div class="section-content">
+                <p>Greetings, cosmic wanderer! You've stumbled into the wildest corner of cyberspace dedicated to the mysteries of the universe. This isn't your typical boring space website - this is where retro web aesthetics collide with astronomical wonder!</p>
+                <p>Navigate through our chaotic collection of space imagery, test your cosmic knowledge with our interactive quiz, check Earth's weather conditions, and find out who's floating around up there RIGHT NOW. It's like GeoCities met NASA and they had a beautiful, glitchy baby.</p>
+                <p>Buckle up and enjoy the ride through the stars! ✨🚀🌟</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Image Carousel Section -->
+        <section id="carousel">
+            <div class="section-header">
+                <h2>▸▸▸ COSMIC IMAGE GALLERY ◂◂◂</h2>
+            </div>
+            <div class="section-content">
+                <p>Behold! A rotating showcase of celestial beauty. Click the arrows to navigate through space!</p>
+                <p><strong>Note:</strong> Replace the image src attributes in the HTML to add your own space images!</p>
+                
+                <div class="carousel-wrapper">
+                    <div class="carousel-container">
+                        <div class="carousel-slides" id="carouselSlides">
+                            <div class="carousel-slide">
+                                <div class="image-placeholder" id="img1">
+                                    <img src="images/Screenshot 2025-12-16 234947.png" alt="Space Image 1">
+                                    <div class="placeholder-text">
+                                        ★ IMAGE SLOT #1 ★<br>
+                                        Add your space photo here!
+                                    </div>
+                                </div>
+                                <div class="carousel-caption">✨ Starfield Wonder ✨</div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="image-placeholder" id="img2">
+                                    <img src="images/Screenshot 2025-12-16 234958.png" alt="Space Image 2">
+                                    <div class="placeholder-text">
+                                        ★ IMAGE SLOT #2 ★<br>
+                                        Add your space photo here!
+                                    </div>
+                                </div>
+                                <div class="carousel-caption">🌈 Nebula Dreams 🌈</div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="image-placeholder" id="img3">
+                                    <img src="images/Screenshot 2025-12-16 235033.png" alt="Space Image 3">
+                                    <div class="placeholder-text">
+                                        ★ IMAGE SLOT #3 ★<br>
+                                        Add your space photo here!
+                                    </div>
+                                </div>
+                                <div class="carousel-caption">🌍 Earth From Above 🌍</div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="image-placeholder" id="img4">
+                                    <img src="images/Screenshot 2025-12-16 235052.png" alt="Space Image 4">
+                                    <div class="placeholder-text">
+                                        ★ IMAGE SLOT #4 ★<br>
+                                        Add your space photo here!
+                                    </div>
+                                </div>
+                                <div class="carousel-caption">🌌 Galaxy Spiral 🌌</div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="image-placeholder" id="img5">
+                                    <img src="images/See Pic_ NASA Hubble Shares Breathtaking Image Of A Sparkling Nebula.jpg" alt="Space Image 5">
+                                    <div class="placeholder-text">
+                                        ★ IMAGE SLOT #5 ★<br>
+                                        Add your space photo here!
+                                    </div>
+                                </div>
+                                <div class="carousel-caption">🌙 Lunar Surface 🌙</div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav carousel-prev" onclick="moveSlide(-1)">◄</button>
+                        <button class="carousel-nav carousel-next" onclick="moveSlide(1)">►</button>
+                        <div class="carousel-indicators" id="carouselIndicators"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Interactive Quiz Section -->
+        <section id="quiz">
+            <div class="section-header">
+                <h2>▸▸▸ SPACE KNOWLEDGE QUIZ ◂◂◂</h2>
+            </div>
+            <div class="section-content">
+                <p>Think you know your stuff about the cosmos? Prove it! Take our interactive space quiz and see if you're a true cosmic genius or just a space cadet.</p>
+                
+                <div class="quiz-container">
+                    <div id="quizContent"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Weather API Section -->
+        <section id="weather">
+            <div class="section-header">
+                <h2>▸▸▸ EARTH WEATHER REPORT ◂◂◂</h2>
+            </div>
+            <div class="section-content">
+                <p>Before you blast off to space, check the weather conditions back here on Earth! Real-time weather data powered by wttr.in API.</p>
+                
+                <div class="api-box" id="weatherData">
+                    <div class="api-loading">
+                        <span class="blinker">★</span> LOADING WEATHER DATA <span class="blinker">★</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Astronaut API Section -->
+        <section id="astronauts">
+            <div class="section-header">
+                <h2>▸▸▸ WHO'S IN SPACE NOW? ◂◂◂</h2>
+            </div>
+            <div class="section-content">
+                <p>Ever wonder who's floating around above us right this second? Thanks to the Open Notify API, we can tell you EXACTLY who's up there orbiting Earth!</p>
+                
+                <div class="api-box" id="astronautData">
+                    <div class="api-loading">
+                        <span class="blinker">★</span> LOADING ASTRONAUT DATA <span class="blinker">★</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="section-header">
+                <h2>▸▸▸ ABOUT THIS SITE ◂◂◂</h2>
+            </div>
+            <div class="section-content">
+                <h3>✦ Responsive Design</h3>
+                <p>This website uses CSS media queries to adapt to any screen size - whether you're browsing on a massive desktop monitor, a tablet, or your phone. The layout, font sizes, navigation, and all interactive elements automatically adjust for the perfect viewing experience.</p>
+                
+                <h3>✦ Interactive JavaScript Features</h3>
+                <p>We've built an image carousel with smooth transitions and manual navigation controls. The interactive quiz tracks your answers across multiple questions and gives you instant feedback with visual animations. All powered by vanilla JavaScript!</p>
+                
+                <h3>✦ Real-Time API Integration</h3>
+                <p>This site fetches live data from external APIs. The weather section pulls current conditions from wttr.in, while the astronaut section uses Open Notify's API to show who's currently aboard the International Space Station and other spacecraft. When APIs are unavailable, fallback data displays so the site always works.</p>
+                
+                <h3>✦ Retro Web Aesthetic</h3>
+                <p>Inspired by the glorious chaos of late 90s and early 2000s personal websites, this design embraces bold colors, playful fonts, decorative borders, and that unmistakable GeoCities energy. No boring corporate minimalism here - just pure nostalgic internet joy mixed with space wonder!</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <p>★═════════════════════════★</p>
+            <p>Made with ♥ for space lovers everywhere</p>
+            <p>Last updated: December 2025</p>
+            <p><span class="blinker">✦</span> Keep looking up! <span class="blinker">✦</span></p>
+            <p>★═════════════════════════★</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // STARFIELD GENERATION
+        // ============================================
+        
+        function createStarfield() {
+            const starfield = document.getElementById('starfield');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                const twinkle = document.createElement('style');
+                twinkle.innerHTML = `
+                    @keyframes twinkle${i} {
+                        0%, 100% { opacity: ${Math.random() * 0.3 + 0.2}; }
+                        50% { opacity: ${Math.random() * 0.5 + 0.5}; }
+                    }
+                `;
+                document.head.appendChild(twinkle);
+                star.style.animation = `twinkle${i} ${Math.random() * 3 + 2}s infinite`;
+                
+                starfield.appendChild(star);
+            }
+        }
+
+        // ============================================
+        // IMAGE CAROUSEL FUNCTIONALITY
+        // ============================================
+        
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const slidesContainer = document.getElementById('carouselSlides');
+        const indicatorsContainer = document.getElementById('carouselIndicators');
+
+        function createIndicators() {
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('span');
+                indicator.className = 'indicator';
+                if (i === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => goToSlide(i));
+                indicatorsContainer.appendChild(indicator);
+            }
+        }
+
+        function updateIndicators() {
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            
+            const offset = -currentSlide * 100;
+            slidesContainer.style.transform = `translateX(${offset}%)`;
+            updateIndicators();
+        }
+
+        function moveSlide(direction) {
+            goToSlide(currentSlide + direction);
+        }
+
+        function startAutoSlide() {
+            setInterval(() => {
+                moveSlide(1);
+            }, 6000);
+        }
+
+        // Check if images have src and add class
+        function checkImages() {
+            for (let i = 1; i <= 5; i++) {
+                const imgContainer = document.getElementById(`img${i}`);
+                const img = imgContainer.querySelector('img');
+                if (img.src && img.src !== window.location.href) {
+                    imgContainer.classList.add('has-image');
+                }
+            }
+        }
+
+        // ============================================
+        // INTERACTIVE QUIZ FUNCTIONALITY
+        // ============================================
+        
+        const quizQuestions = [
+            {
+                question: "Which planet is known as the 'Red Planet'?",
+                options: ["Venus", "Mars", "Jupiter", "Mercury"],
+                correct: 1
+            },
+            {
+                question: "How long does it take light from the Sun to reach Earth?",
+                options: ["8 seconds", "8 minutes", "8 hours", "8 days"],
+                correct: 1
+            },
+            {
+                question: "What is the largest moon in our solar system?",
+                options: ["Europa", "Titan", "Ganymede", "Callisto"],
+                correct: 2
+            },
+            {
+                question: "Which planet has a Great Red Spot?",
+                options: ["Saturn", "Mars", "Jupiter", "Neptune"],
+                correct: 2
+            },
+            {
+                question: "What galaxy is Earth located in?",
+                options: ["Andromeda", "Milky Way", "Whirlpool", "Sombrero"],
+                correct: 1
+            },
+            {
+                question: "What is the closest star to Earth (besides the Sun)?",
+                options: ["Alpha Centauri", "Sirius", "Proxima Centauri", "Betelgeuse"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let quizCompleted = false;
+
+        function initQuiz() {
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const quizContent = document.getElementById('quizContent');
+            
+            if (currentQuestion >= quizQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const q = quizQuestions[currentQuestion];
+            
+            let html = `
+                <div class="quiz-question">
+                    ★ QUESTION ${currentQuestion + 1} OF ${quizQuestions.length} ★<br><br>
+                    ${q.question}
+                </div>
+                <div class="quiz-options" id="quizOptions">
+            `;
+
+            q.options.forEach((option, index) => {
+                html += `
+                    <div class="quiz-option" onclick="selectAnswer(${index})" id="option${index}">
+                        ${option}
+                    </div>
+                `;
+            });
+
+            html += `
+                </div>
+                <button class="quiz-btn" id="submitBtn" onclick="submitAnswer()" disabled>
+                    ► SUBMIT ANSWER ◄
+                </button>
+            `;
+
+            quizContent.innerHTML = html;
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(index) {
+            if (quizCompleted) return;
+
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            document.getElementById(`option${index}`).classList.add('selected');
+            selectedAnswer = index;
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) return;
+
+            quizCompleted = true;
+            const correctAnswer = quizQuestions[currentQuestion].correct;
+            
+            document.querySelectorAll('.quiz-option').forEach((opt, idx) => {
+                opt.style.pointerEvents = 'none';
+                if (idx === correctAnswer) {
+                    opt.classList.add('correct');
+                } else if (idx === selectedAnswer && idx !== correctAnswer) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            if (selectedAnswer === correctAnswer) {
+                score++;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = currentQuestion < quizQuestions.length - 1 ? '► NEXT QUESTION ►' : '★ SEE RESULTS ★';
+            submitBtn.onclick = nextQuestion;
+            submitBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            quizCompleted = false;
+            displayQuestion();
+        }
+
+        function showResults() {
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            let message = '';
+            
+            if (percentage === 100) {
+                message = '🌟 PERFECT SCORE! You are a COSMIC GENIUS! 🌟';
+            } else if (percentage >= 80) {
+                message = '⭐ AWESOME! Your space knowledge is stellar! ⭐';
+            } else if (percentage >= 60) {
+                message = '🌙 NICE! You know your way around the cosmos! 🌙';
+            } else if (percentage >= 40) {
+                message = '🌠 NOT BAD! Keep studying the stars! 🌠';
+            } else {
+                message = '🔭 Keep learning! The universe is waiting! 🔭';
+            }
+
+            const html = `
+                <div class="quiz-result">
+                    <div style="font-family: 'Comic Neue', cursive; font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700;">
+                        YOUR FINAL SCORE:
+                    </div>
+                    <div class="score">${score} / ${quizQuestions.length}</div>
+                    <div style="margin: 20px 0; font-size: clamp(1.1rem, 3vw, 1.4rem); font-family: 'Comic Neue', cursive; font-weight: 700;">
+                        ${message}
+                    </div>
+                    <button class="quiz-btn" onclick="restartQuiz()">
+                        ↻ TRY AGAIN ↻
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('quizContent').innerHTML = html;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            quizCompleted = false;
+            initQuiz();
+        }
+
+        // ============================================
+        // WEATHER API INTEGRATION
+        // ============================================
+        
+        async function fetchWeatherData() {
+            const weatherContainer = document.getElementById('weatherData');
+            
+            try {
+                const response = await fetch('https://wttr.in/Mumbai?format=j1');
+                
+                if (!response.ok) {
+                    throw new Error('Weather API failed');
+                }
+
+                const data = await response.json();
+                displayWeatherData(data);
+                
+            } catch (error) {
+                console.error('Error fetching weather:', error);
+                weatherContainer.innerHTML = `
+                    <div class="weather-card">
+                        <div class="weather-location">🌍 MUMBAI, INDIA</div>
+                        <div class="weather-temp">28°C</div>
+                        <div class="weather-description">⛅ Partly Cloudy</div>
+                        <div style="font-size: 0.9rem; color: var(--toxic-yellow); margin-top: 15px; opacity: 0.9;">
+                            ⚠️ Using sample data - Weather API currently unavailable
+                        </div>
+                        <div class="weather-details">
+                            <div class="weather-detail">
+                                <div class="weather-detail-label">Humidity</div>
+                                <div class="weather-detail-value">65%</div>
+                            </div>
+                            <div class="weather-detail">
+                                <div class="weather-detail-label">Wind</div>
+                                <div class="weather-detail-value">15 km/h</div>
+                            </div>
+                            <div class="weather-detail">
+                                <div class="weather-detail-label">Feels Like</div>
+                                <div class="weather-detail-value">30°C</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function displayWeatherData(data) {
+            const weatherContainer = document.getElementById('weatherData');
+            const current = data.current_condition[0];
+            const location = data.nearest_area[0];
+            
+            const temp = current.temp_C;
+            const feelsLike = current.FeelsLikeC;
+            const description = current.weatherDesc[0].value;
+            const humidity = current.humidity;
+            const windSpeed = current.windspeedKmph;
+            const locationName = location.areaName[0].value;
+            const country = location.country[0].value;
+
+            const html = `
+                <div class="weather-card">
+                    <div class="weather-location">🌍 ${locationName.toUpperCase()}, ${country.toUpperCase()}</div>
+                    <div class="weather-temp">${temp}°C</div>
+                    <div class="weather-description">${description}</div>
+                    <div class="weather-details">
+                        <div class="weather-detail">
+                            <div class="weather-detail-label">Humidity</div>
+                            <div class="weather-detail-value">${humidity}%</div>
+                        </div>
+                        <div class="weather-detail">
+                            <div class="weather-detail-label">Wind Speed</div>
+                            <div class="weather-detail-value">${windSpeed} km/h</div>
+                        </div>
+                        <div class="weather-detail">
+                            <div class="weather-detail-label">Feels Like</div>
+                            <div class="weather-detail-value">${feelsLike}°C</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            weatherContainer.innerHTML = html;
+        }
+
+        // ============================================
+        // ASTRONAUT API INTEGRATION
+        // ============================================
+        
+        async function fetchAstronautData() {
+            const dataContainer = document.getElementById('astronautData');
+            
+            try {
+                const response = await fetch('https://api.open-notify.org/astros.json');
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch data');
+                }
+
+                const data = await response.json();
+                displayAstronautData(data);
+                
+            } catch (error) {
+                console.error('Error fetching astronaut data:', error);
+                displayAstronautData({
+                    number: 7,
+                    people: [
+                        { name: "Oleg Kononenko", craft: "ISS" },
+                        { name: "Nikolai Chub", craft: "ISS" },
+                        { name: "Tracy Caldwell Dyson", craft: "ISS" },
+                        { name: "Matthew Dominick", craft: "ISS" },
+                        { name: "Michael Barratt", craft: "ISS" },
+                        { name: "Jeanette Epps", craft: "ISS" },
+                        { name: "Alexander Grebenkin", craft: "ISS" }
+                    ],
+                    message: "Using cached data - API currently unavailable"
+                });
+            }
+        }
+
+        function displayAstronautData(data) {
+            const dataContainer = document.getElementById('astronautData');
+            const count = data.number;
+            const people = data.people;
+
+            let html = `
+                <div style="text-align: center;">
+                    <div style="font-family: 'Comic Neue', cursive; font-size: clamp(1.3rem, 3vw, 1.8rem); margin-bottom: 15px; font-weight: 700;">
+                        🛸 CURRENTLY ORBITING EARTH 🛸
+                    </div>
+                    <div class="astronaut-count-big">${count}</div>
+                    <div style="font-family: 'Permanent Marker', cursive; font-size: clamp(1.2rem, 3vw, 1.6rem); margin-bottom: 20px; color: var(--electric-blue);">
+                        ${count === 1 ? 'ASTRONAUT' : 'ASTRONAUTS'}
+                    </div>
+            `;
+
+            if (data.message) {
+                html += `
+                    <div style="font-size: 0.95rem; color: var(--toxic-yellow); margin-bottom: 20px; opacity: 0.9;">
+                        ⚠️ ${data.message}
+                    </div>
+                `;
+            }
+
+            html += '</div><div class="astronaut-list">';
+
+            people.forEach((person, index) => {
+                html += `
+                    <div class="astronaut-card" style="animation: fadeSlideIn 0.5s ease-out ${index * 0.1}s backwards;">
+                        <div class="astronaut-name">👨‍🚀 ${person.name}</div>
+                        <div class="astronaut-craft">🚀 ${person.craft}</div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            dataContainer.innerHTML = html;
+        }
+
+        // ============================================
+        // INITIALIZE ON PAGE LOAD
+        // ============================================
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            createStarfield();
+            createIndicators();
+            startAutoSlide();
+            checkImages();
+            initQuiz();
+            fetchWeatherData();
+            fetchAstronautData();
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
